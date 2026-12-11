@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5eee3">
+  <title>専属敏腕じゃ〜まね えびふりゅう</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="intro-screen" aria-label="スタート画面">
+    <span class="float-dot one"></span><span class="float-dot two"></span><span class="float-dot three"></span>
+    <div class="intro-card">
+      <img class="intro-mascot" src="assets/ebifuryu-original.jpeg" alt="えびふりゅう">
+      <div class="intro-title">専属敏腕じゃ〜まね〈えびふりゅう〉</div>
+      <div class="intro-date" id="intro-date"></div>
+      <p class="intro-copy">おかえりなさい！<br>今日も、できるところから一緒に進めようね〜。</p>
+      <button class="btn start-btn" id="start-button" type="button">スタート</button>
+    </div>
+  </section>
+  <div id="app-content" hidden>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><img src="assets/ebifuryu-original.jpeg" alt="えびふりゅう"><div><strong>えびふりゅう</strong><small>専属敏腕じゃ〜まね</small></div></div>
+      <nav id="nav" aria-label="メインメニュー"></nav>
+      <div class="side-note">ふりゅのペースで、ひとつずつ。</div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">YOUR CREATIVE SPACE</span><h1 id="page-title">おかえりなさい！</h1></div><div class="today" id="today"></div></header>
+      <section id="screen" class="screen" aria-live="polite"></section>
+      <footer>えびふりゅうと、あなたの創作基地。</footer>
+    </main>
+  </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
