@@ -1,0 +1,215 @@
+<!-- File: index.html -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>えびふりゅう - 専属マネージャー</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 常に緩く動くクッション背景 -->
+    <div class="bg-wrapper">
+        <div class="cushion cushion-1"></div>
+        <div class="cushion cushion-2"></div>
+        <div class="cushion cushion-3"></div>
+    </div>
+
+    <div id="app-container">
+        <!-- ⓪ スタート画面 -->
+        <section id="screen-start" class="screen active">
+            <div class="date-display" id="start-date"></div>
+            <div class="greeting-box">
+                <p>おはよう。今日も一緒にがんばろ〜</p>
+                <p class="recommendation">今日のおすすめ：まずは深呼吸して、お水でも飲んでみるふりゅ。</p>
+            </div>
+            <div class="character-container">
+                <img src="ebifuryu.png" alt="えびふりゅう" class="character-img float-animation">
+            </div>
+            <button class="primary-btn" onclick="app.showScreen('home')">スタート</button>
+        </section>
+
+        <!-- ① ホーム画面 -->
+        <section id="screen-home" class="screen">
+            <header>
+                <h2>ホーム</h2>
+            </header>
+            <div class="home-content">
+                <div class="character-area" onclick="app.showScreen('chat')">
+                    <img src="ebifuryu.png" alt="えびふりゅう" class="character-img float-animation-slow">
+                    <div class="speech-bubble">
+                        今日やること、一緒に確認するふりゅ？<br>
+                        タップしてお話しするふりゅ！
+                    </div>
+                </div>
+                
+                <div class="dashboard">
+                    <div class="dash-card">
+                        <h3>今日の予定</h3>
+                        <ul id="today-schedule">
+                            <li>10:00 - 学校</li>
+                            <li>18:00 - スタジオ練習</li>
+                        </ul>
+                    </div>
+                    <div class="dash-card">
+                        <h3>今日やるべきこと</h3>
+                        <ul id="today-todo">
+                            <li>歌詞の清書</li>
+                            <li>イラストのラフ</li>
+                        </ul>
+                    </div>
+                    <div class="dash-card">
+                        <h3>進行中プロジェクト</h3>
+                        <ul id="active-projects">
+                            <li><span class="cat-dot cat-music1"></span> オリジナル曲制作</li>
+                            <li><span class="cat-dot cat-illust"></span> SNS用イラスト</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ② チャット画面 -->
+        <section id="screen-chat" class="screen">
+            <nav class="top-nav">
+                <button onclick="app.showScreen('home')">ホーム</button>
+                <button onclick="app.showScreen('idea')">アイデア</button>
+                <button onclick="app.showScreen('project')">プロジェクト</button>
+                <button onclick="app.showScreen('calendar')">カレンダー</button>
+                <button onclick="app.showScreen('todo')">ToDo</button>
+                <button onclick="app.showScreen('album')">アルバム</button>
+                <button onclick="app.showScreen('settings')">設定</button>
+            </nav>
+            <div id="chat-history" class="chat-history">
+                <!-- トーク履歴がここに追加される -->
+            </div>
+            <div class="chat-consult-area">
+                <button class="consult-btn" onclick="app.copyConsultText()">複雑な相談をAiにする（詳しく相談）</button>
+            </div>
+            <div class="chat-controls">
+                <div class="chat-choices" id="chat-choices">
+                    <!-- 選択肢がここに追加される -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ③ アイデア置き場 -->
+        <section id="screen-idea" class="screen">
+            <header>
+                <button class="back-btn" onclick="app.goBack()">戻る</button>
+                <h2>アイデア置き場</h2>
+            </header>
+            <div class="content-area">
+                <button class="primary-btn">+ アイデアを追加</button>
+                <div class="list-item">
+                    <h4>MVの構成案</h4>
+                    <p>サビで色を一気に変える演出。カテゴリ：音楽/イラスト</p>
+                </div>
+                <div class="list-item">
+                    <h4>小説の設定</h4>
+                    <p>魔法が使えない主人公が、機転だけで生き残る話。配属先：未定</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ④ プロジェクト -->
+        <section id="screen-project" class="screen">
+            <header>
+                <button class="back-btn" onclick="app.goBack()">戻る</button>
+                <h2>プロジェクト</h2>
+            </header>
+            <div class="content-area">
+                <button class="primary-btn">+ プロジェクト作成</button>
+                <div class="list-item">
+                    <h3><span class="cat-dot cat-music1"></span> 新曲「タイトル未定」</h3>
+                    <p>現在の工程：3. ボーカル・ベース録音</p>
+                    <div class="progress-bar"><div class="progress" style="width: 30%;"></div></div>
+                </div>
+                <div class="list-item">
+                    <h3><span class="cat-dot cat-illust"></span> 夏のイラスト</h3>
+                    <p>現在の工程：2. ibisPaintで制作</p>
+                    <div class="progress-bar"><div class="progress" style="width: 60%;"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ⑤ カレンダー -->
+        <section id="screen-calendar" class="screen">
+            <header>
+                <button class="back-btn" onclick="app.goBack()">戻る</button>
+                <h2>カレンダー</h2>
+            </header>
+            <div class="content-area">
+                <div class="mock-calendar">
+                    <p style="text-align: center; color: #888;">ここにカレンダーが表示されるふりゅ</p>
+                    <div class="cal-event school">10:00 学校</div>
+                    <div class="cal-event deadline">小説応募 締切</div>
+                    <div class="cal-event live">ライブ本番</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ⑥ ToDo -->
+        <section id="screen-todo" class="screen">
+            <header>
+                <button class="back-btn" onclick="app.goBack()">戻る</button>
+                <h2>ToDo</h2>
+            </header>
+            <div class="content-area">
+                <div class="todo-item">
+                    <input type="checkbox" id="t1">
+                    <label for="t1">機材の準備をする</label>
+                </div>
+                <div class="todo-item">
+                    <input type="checkbox" id="t2">
+                    <label for="t2">ラフを完成させる</label>
+                </div>
+                <button class="secondary-btn" style="margin-top: 16px;">タスクを小さく分解する</button>
+            </div>
+        </section>
+
+        <!-- ⑦ 完成作品アルバム -->
+        <section id="screen-album" class="screen">
+            <header>
+                <button class="back-btn" onclick="app.goBack()">戻る</button>
+                <h2>アルバム</h2>
+            </header>
+            <div class="content-area">
+                <div class="album-grid">
+                    <div class="album-item">
+                        <div class="album-mock-img cat-illust"></div>
+                        <p>春のイラスト</p>
+                        <small>完成日: 2024/04/10</small>
+                    </div>
+                    <div class="album-item">
+                        <div class="album-mock-img cat-music2"></div>
+                        <p>カバー曲動画</p>
+                        <small>完成日: 2024/03/25</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ⑧ 設定 -->
+        <section id="screen-settings" class="screen">
+            <header>
+                <button class="back-btn" onclick="app.goBack()">戻る</button>
+                <h2>設定</h2>
+            </header>
+            <div class="content-area">
+                <div class="settings-group">
+                    <label>ニックネーム</label>
+                    <input type="text" id="username" value="ユーザー" class="text-input">
+                </div>
+                <div class="settings-group">
+                    <label>ひみつの裏口のカギ（4桁）</label>
+                    <input type="password" maxlength="4" placeholder="0000" class="text-input">
+                </div>
+                <button class="primary-btn" onclick="app.saveSettings()">保存する</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
